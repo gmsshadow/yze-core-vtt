@@ -1,0 +1,41 @@
+<div class="b-card">
+  <h4>{{localize "YZE.Builder.DiceSystem"}}</h4>
+  <div class="radio-cards">
+    {{#each diceOptions as |o|}}
+    <label class="radio-card {{#if (eq o.key @root.d.dice.system)}}on{{/if}}">
+      <input type="radio" name="dice.system" value="{{o.key}}" {{checked (eq o.key @root.d.dice.system)}} data-rerender>
+      <strong>{{o.label}}</strong>
+      <span class="hint">{{localize (concat "YZE.Dice.SystemHint." o.key)}}</span>
+    </label>
+    {{/each}}
+  </div>
+</div>
+<div class="b-grid">
+  <div class="b-card">
+    <h4>{{localize "YZE.Builder.HarmModel"}}</h4>
+    <select name="harm.model" data-rerender>{{{yzeOptions harmOptions d.harm.model}}}</select>
+    <p class="hint">{{localize (concat "YZE.Harm.ModelHint." d.harm.model)}}</p>
+  </div>
+  <div class="b-card">
+    <h4>{{localize "YZE.Builder.PushCost"}}</h4>
+    <label class="check"><input type="checkbox" name="push.enabled" {{checked d.push.enabled}} data-rerender> {{localize "YZE.Builder.PushEnabled"}}</label>
+    {{#if d.push.enabled}}
+    <select name="push.cost" data-rerender>{{{yzeOptions pushOptions d.push.cost}}}</select>
+    <p class="hint">{{localize (concat "YZE.Push.CostHint." d.push.cost)}}</p>
+    {{/if}}
+  </div>
+</div>
+{{#each moduleGroups as |g|}}
+<div class="b-card">
+  <h4>{{g.label}}</h4>
+  <div class="module-grid">
+    {{#each g.modules as |m|}}
+    <label class="module {{#if m.on}}on{{/if}}">
+      <input type="checkbox" name="modules.{{m.key}}" {{checked m.on}} data-rerender>
+      <span class="m-label">{{m.label}}</span>
+      <span class="hint">{{m.hint}}</span>
+    </label>
+    {{/each}}
+  </div>
+</div>
+{{/each}}

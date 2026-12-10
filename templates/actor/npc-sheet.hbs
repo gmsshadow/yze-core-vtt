@@ -1,0 +1,35 @@
+<div class="npc-sheet">
+  <header class="sheet-header yze-header">
+    <img class="portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+    <div class="identity">
+      <div class="title-row">
+        <input class="name" type="text" name="name" value="{{actor.name}}" {{disabled (not editable)}}>
+        {{#if editable}}<button type="button" class="icon lock {{#if editMode}}unlocked{{/if}}" data-action="toggleEdit"><i class="fa-solid {{#if editMode}}fa-lock-open{{else}}fa-lock{{/if}}"></i></button>{{/if}}
+      </div>
+      <div class="meta-row">
+        <label>{{localize "YZE.NPC.Role"}}</label><input type="text" name="system.role" value="{{system.role}}" {{disabled (not editable)}}>
+        <label><input type="checkbox" name="system.minor" {{checked system.minor}} {{disabled (not editable)}}> {{localize "YZE.NPC.Minor"}}</label>
+        {{#if broken}}<span class="status broken">{{terms.broken}}</span>{{/if}}
+      </div>
+    </div>
+  </header>
+  <div class="npc-body">
+    {{> yze.stats}}
+    <div class="grid-2">
+      {{> yze.harm}}
+      <div class="block">
+        <h3 class="block-title">{{localize "YZE.Weapons"}} &amp; {{terms.gear}}
+          {{#if editable}}<button type="button" class="icon" data-action="itemCreate" data-type="weapon"><i class="fa-solid fa-plus"></i></button>{{/if}}</h3>
+        <ul class="item-list">
+          {{#each weapons as |w|}}<li data-item-id="{{w.id}}"><a data-action="rollWeapon">{{w.name}}</a> <span class="tag">+{{w.bonus}} / {{w.damage}}</span><span class="ctl"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a></span></li>{{/each}}
+          {{#each armor as |a|}}<li data-item-id="{{a.id}}"><a data-action="rollArmor">{{a.name}}</a> <span class="tag">{{a.rating}}</span><span class="ctl"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a></span></li>{{/each}}
+          {{#each specialties as |s|}}<li data-item-id="{{s.id}}"><a data-action="itemUse">{{s.name}}</a></li>{{/each}}
+        </ul>
+      </div>
+    </div>
+    <div class="block">
+      <h3 class="block-title">{{localize "YZE.Description"}}</h3>
+      <prose-mirror name="system.description" value="{{system.description}}" {{#unless editable}}disabled{{/unless}}>{{{descriptionHTML}}}</prose-mirror>
+    </div>
+  </div>
+</div>

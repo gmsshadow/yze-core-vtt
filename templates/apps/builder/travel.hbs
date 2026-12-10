@@ -1,0 +1,25 @@
+<div class="b-card">
+  <h4>{{localize "YZE.Travel.Tasks"}}</h4>
+  <textarea name="travel.tasks" rows="6" data-dtype="Lines">{{#each d.travel.tasks as |t|}}{{t}}
+{{/each}}</textarea>
+</div>
+<div class="b-card">
+  <h4>{{localize "YZE.Travel.Terrain"}}</h4>
+  <table class="b-table">
+    <thead><tr><th>{{localize "YZE.Travel.Terrain"}}</th><th>{{localize "YZE.Travel.Speed"}}</th><th>{{localize "YZE.Travel.Driving"}}</th><th>{{localize "YZE.Travel.Foraging"}}</th><th>{{localize "YZE.Travel.Hunting"}}</th><th>{{localize "YZE.Travel.Encounter"}}</th><th></th></tr></thead>
+    <tbody>
+    {{#each d.travel.terrain as |t i|}}
+    <tr>
+      <td><input type="text" name="travel.terrain.{{i}}.name" value="{{t.name}}"></td>
+      <td><input type="text" class="short" name="travel.terrain.{{i}}.speed" value="{{t.speed}}"></td>
+      <td><input type="text" class="short" name="travel.terrain.{{i}}.driving" value="{{t.driving}}"></td>
+      <td><input type="text" class="short" name="travel.terrain.{{i}}.foraging" value="{{t.foraging}}"></td>
+      <td><input type="text" class="short" name="travel.terrain.{{i}}.hunting" value="{{t.hunting}}"></td>
+      <td><input type="text" class="short" name="travel.terrain.{{i}}.encounter" value="{{t.encounter}}"></td>
+      <td class="ctl"><button type="button" class="icon" data-action="remove" data-path="travel.terrain" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button></td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  <button type="button" class="pill" data-action="add" data-path="travel.terrain"><i class="fa-solid fa-plus"></i> {{localize "YZE.Travel.Terrain"}}</button>
+</div>

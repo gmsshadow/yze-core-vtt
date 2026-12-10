@@ -1,0 +1,15 @@
+<nav class="builder-nav">
+  <div class="builder-brand"><i class="fa-solid fa-dice-six"></i> {{item.name}}</div>
+  <ol>
+    {{#each steps as |s|}}
+    <li class="{{#if s.active}}active{{/if}} {{#if s.done}}done{{/if}}">
+      <a data-action="goto" data-step="{{s.id}}"><span class="n">{{s.n}}</span> {{s.label}}</a>
+    </li>
+    {{/each}}
+  </ol>
+  <div class="nav-tools">
+    <button type="button" class="pill" data-action="importJSON"><i class="fa-solid fa-file-import"></i> {{localize "YZE.Builder.Import"}}</button>
+    <button type="button" class="pill" data-action="exportJSON"><i class="fa-solid fa-file-export"></i> {{localize "YZE.Builder.Export"}}</button>
+    <button type="button" class="pill subtle" data-action="resetSRD"><i class="fa-solid fa-rotate-left"></i> {{localize "YZE.Builder.ResetSRD"}}</button>
+  </div>
+</nav>

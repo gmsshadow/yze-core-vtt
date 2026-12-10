@@ -1,0 +1,52 @@
+<section class="tab gear {{tab.cssClass}}" data-group="primary" data-tab="gear">
+  <div class="block">
+    <h3 class="block-title">{{localize "YZE.Weapons"}}
+      {{#if editable}}<button type="button" class="icon" data-action="itemCreate" data-type="weapon"><i class="fa-solid fa-plus"></i></button>{{/if}}</h3>
+    <table class="item-table">
+      <thead><tr><th>{{localize "YZE.Name"}}</th><th>{{localize "YZE.Weapon.Bonus"}}</th><th>{{localize "YZE.Weapon.Damage"}}</th><th>{{localize "YZE.Weapon.Range"}}</th><th>{{terms.skill}}</th><th></th></tr></thead>
+      <tbody>
+        {{#each weapons as |w|}}
+        <tr data-item-id="{{w.id}}" class="{{#if w.broken}}broken{{/if}}">
+          <td><a data-action="rollWeapon"><img src="{{w.img}}" alt=""> {{w.name}}</a></td>
+          <td>+{{w.bonus}}{{#if w.artifact}} {{w.artifact}}{{/if}}</td><td>{{w.damage}}</td><td>{{localize (concat "YZE.Range." w.range)}}</td><td>{{w.skill}}</td>
+          <td class="ctl">{{#if w.ammo}}<span class="tag">{{w.ammo}}</span>{{/if}}{{#if w.reliability}}<span class="tag">{{w.reliability}}</span>{{/if}}
+            <a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  {{#if modules.armor}}
+  <div class="block">
+    <h3 class="block-title">{{localize "YZE.Armor.Title"}}
+      {{#if editable}}<button type="button" class="icon" data-action="itemCreate" data-type="armor"><i class="fa-solid fa-plus"></i></button>{{/if}}</h3>
+    <ul class="item-list">
+      {{#each armor as |a|}}
+      <li data-item-id="{{a.id}}">
+        <a data-action="itemToggle" data-tooltip="YZE.Equipped"><i class="fa-{{#if a.equipped}}solid{{else}}regular{{/if}} fa-circle-check"></i></a>
+        <a data-action="rollArmor">{{a.name}}</a> <span class="tag">{{a.rating}}</span>{{#if a.cover}} <span class="tag">{{localize "YZE.Armor.Cover"}}</span>{{/if}}
+        <span class="ctl"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</span>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+  {{/if}}
+  <div class="block">
+    <h3 class="block-title">{{terms.gear}}
+      {{#if editable}}<button type="button" class="icon" data-action="itemCreate" data-type="gear"><i class="fa-solid fa-plus"></i></button>{{/if}}
+      {{#if modules.encumbrance}}<span class="encumbrance {{#if (gt carried carryLimit)}}over{{/if}}">{{localize "YZE.Carried"}} {{carried}}/{{carryLimit}}</span>{{/if}}</h3>
+    <ul class="item-list">
+      {{#each gear as |g|}}
+      <li data-item-id="{{g.id}}" class="{{#if g.broken}}broken{{/if}}">
+        <img src="{{g.img}}" alt="">
+        <a data-action="itemUse">{{g.name}}</a>
+        {{#if (gt g.quantity 1)}}<span class="tag">×{{g.quantity}}</span>{{/if}}
+        {{#if g.bonus}}<span class="tag">+{{g.bonus}}</span>{{/if}}{{#if g.artifact}}<span class="tag">{{g.artifact}}</span>{{/if}}
+        {{#if g.consumable}}<span class="tag supply" data-tooltip="YZE.Supply.Rating">{{localize "YZE.Supply.Short"}} {{g.supply}}</span>{{/if}}
+        {{#if g.reliability}}<span class="tag">{{g.reliability}}</span>{{/if}}
+        <span class="ctl"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</span>
+      </li>
+      {{/each}}
+    </ul>
+  </div>
+</section>

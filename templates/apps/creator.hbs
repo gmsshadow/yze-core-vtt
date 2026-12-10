@@ -1,0 +1,65 @@
+<div class="creator-body">
+  <p class="hint">{{budget}}</p>
+  <div class="form-row two">
+    {{#if options.length}}
+    <label>{{localize "YZE.Creator.Option"}}
+      <select name="option"><option value="">—</option>{{#each options as |o|}}<option value="{{o.key}}" {{#if o.selected}}selected{{/if}}>{{o.label}}</option>{{/each}}</select>
+    </label>
+    {{/if}}
+    {{#if modules.archetypes}}
+    <label>{{terms.archetype}}
+      <select name="archetype"><option value="">—</option>{{#each archetypes as |a|}}<option value="{{a.key}}" {{#if a.selected}}selected{{/if}}>{{a.label}}</option>{{/each}}</select>
+    </label>
+    {{/if}}
+  </div>
+  {{#if archetype}}<p class="archetype-desc">{{archetype.description}}{{#if archetype.gear}} <em>{{terms.gear}}: {{archetype.gear}}</em>{{/if}}</p>{{/if}}
+
+  <h3>{{terms.attributes}} <span class="left">{{localize "YZE.Creator.Left"}} {{attributeLeft}}</span></h3>
+  <div class="creator-grid">
+    {{#each attributes as |a|}}
+    <label class="{{#if a.key_}}key{{/if}}">{{a.label}}{{#if a.key_}} <i class="fa-solid fa-key" data-tooltip="YZE.Creator.KeyAttribute"></i>{{/if}}
+      {{#if @root.isStep}}
+      <select data-attribute="{{a.key}}">{{#each a.sizes as |s|}}<option value="{{s.value}}" {{#if s.selected}}selected{{/if}}>{{s.label}}</option>{{/each}}</select>
+      {{else}}
+      <input type="number" data-attribute="{{a.key}}" value="{{a.value}}" min="0" step="1">
+      {{/if}}
+    </label>
+    {{/each}}
+  </div>
+
+  <h3>{{terms.skills}} <span class="left">{{localize "YZE.Creator.Left"}} {{skillLeft}}</span></h3>
+  <div class="creator-grid skills">
+    {{#each skills as |s|}}
+    <label class="{{#if s.archetype}}key{{/if}}">{{s.label}} <small>{{s.attribute}}</small>
+      {{#if @root.isStep}}
+      <select data-skill="{{s.key}}">{{#each s.sizes as |z|}}<option value="{{z.value}}" {{#if z.selected}}selected{{/if}}>{{z.label}}</option>{{/each}}</select>
+      {{else}}
+      <input type="number" data-skill="{{s.key}}" value="{{s.value}}" min="0" step="1">
+      {{/if}}
+    </label>
+    {{/each}}
+  </div>
+
+  {{#if specialtyPicks.length}}
+  <h3>{{terms.specialties}}</h3>
+  {{#each specialtyPicks as |p|}}
+  <select data-specialty="{{p.i}}"><option value="">—</option>{{#each @root.specialtyOptions as |o|}}<option value="{{o.key}}" {{#if (eq o.key p.value)}}selected{{/if}}>{{o.label}}</option>{{/each}}</select>
+  {{/each}}
+  {{/if}}
+
+  {{#if traits.length}}
+  <h3>{{localize "YZE.Module.traits"}}</h3>
+  <div class="creator-traits">
+    {{#each traits as |t|}}<label>{{t.label}} <input type="text" data-trait="{{t.key}}" value="{{t.value}}" placeholder="{{t.hint}}"></label>{{/each}}
+  </div>
+  {{/if}}
+
+  {{#if problems.length}}
+  <ul class="problems">{{#each problems as |p|}}<li><i class="fa-solid fa-triangle-exclamation"></i> {{p}}</li>{{/each}}</ul>
+  {{else}}
+  <p class="ok"><i class="fa-solid fa-check"></i> {{localize "YZE.Creator.AllGood"}}</p>
+  {{/if}}
+  <footer class="form-footer">
+    <button type="submit" class="pill accent"><i class="fa-solid fa-check"></i> {{localize "YZE.Creator.Apply"}}</button>
+  </footer>
+</div>

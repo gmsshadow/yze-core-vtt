@@ -1,0 +1,48 @@
+<div class="block stats-block">
+  <h3 class="block-title">{{terms.attributes}} &amp; {{terms.skills}}</h3>
+  <div class="attribute-grid">
+    {{#each attributes as |a|}}
+    <div class="attribute cat-{{a.category}} {{#if a.damaged}}damaged{{/if}}" data-attribute="{{a.key}}">
+      <div class="attr-head">
+        <button type="button" class="die-circle" data-action="rollAttribute" data-key="{{a.key}}" data-tooltip="{{a.description}}">
+          <span class="die">{{a.die}}</span>
+        </button>
+        <span class="attr-label">{{a.label}}</span>
+        {{#if a.damaged}}<span class="attr-max" data-tooltip="YZE.AttributeMax">/{{#if @root.isStep}}D{{a.max}}{{else}}{{a.max}}{{/if}}</span>{{/if}}
+        {{#if a.penalty}}<span class="penalty" data-tooltip="YZE.Roll.ConditionPenalty">−{{a.penalty}}</span>{{/if}}
+      </div>
+      {{#if @root.editMode}}
+      <div class="attr-edit">
+        {{#if @root.isStep}}
+        <select name="system.attributes.{{a.key}}.value" data-dtype="Number">{{{yzeOptions @root.sizeOptions a.value "value" "label"}}}</select>
+        {{else}}
+        <input type="number" name="system.attributes.{{a.key}}.value" value="{{a.value}}" min="0" step="1" data-tooltip="YZE.Current">
+        <input type="number" name="system.attributes.{{a.key}}.max" value="{{a.max}}" min="0" step="1" data-tooltip="YZE.Max">
+        {{/if}}
+      </div>
+      {{/if}}
+      <ul class="skills">
+        {{#each a.skills as |s|}}
+        <li class="skill" data-skill="{{s.key}}">
+          <a class="s-name" data-action="rollSkill" data-key="{{s.key}}" data-tooltip="{{s.description}}">{{s.label}}</a>
+          {{#if @root.editMode}}
+            {{#if @root.isStep}}
+            <select name="system.skills.{{s.key}}.value" data-dtype="Number">{{{yzeOptions @root.sizeOptions s.value "value" "label"}}}</select>
+            {{else}}
+            <input type="number" name="system.skills.{{s.key}}.value" value="{{s.value}}" min="0" step="1">
+            {{/if}}
+          {{else}}
+          <span class="s-value">{{s.die}}</span>
+          {{/if}}
+          {{#if s.usageNeeded}}
+          <a class="usage" data-action="levelUsage" data-tooltip="YZE.XP.Usage">{{s.usage}}/{{s.usageNeeded}}</a>
+          {{else}}
+          <a class="mark {{#if s.marked}}on{{/if}}" data-action="raiseSkill" data-tooltip="{{#if s.marked}}YZE.XP.MarkedRaise{{else}}YZE.XP.NotMarked{{/if}}"><i class="fa-solid {{#if s.marked}}fa-square-check{{else}}fa-square{{/if}}"></i></a>
+          {{/if}}
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+    {{/each}}
+  </div>
+</div>

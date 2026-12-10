@@ -1,0 +1,33 @@
+<div class="vehicle-sheet">
+  <header class="sheet-header yze-header">
+    <img class="portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+    <div class="identity">
+      <input class="name" type="text" name="name" value="{{actor.name}}" {{disabled (not editable)}}>
+      <div class="meta-row">
+        <label>{{localize "YZE.Vehicle.Kind"}}</label><input type="text" name="system.kind" value="{{system.kind}}">
+        {{#if system.wrecked}}<span class="status broken">{{localize "YZE.Vehicle.Wrecked"}}</span>{{/if}}
+      </div>
+    </div>
+  </header>
+  <div class="block vehicle-stats">
+    <label>{{localize "YZE.Vehicle.Passengers"}} <input type="number" name="system.passengers" value="{{system.passengers}}" min="0"></label>
+    <label>{{localize "YZE.Vehicle.Maneuverability"}} <input type="number" name="system.maneuverability" value="{{system.maneuverability}}"></label>
+    <label>{{localize "YZE.Vehicle.Armor"}} <input type="number" name="system.armor" value="{{system.armor}}" min="0"></label>
+    <label>{{localize "YZE.Vehicle.Speed"}} <input type="text" name="system.speed" value="{{system.speed}}"></label>
+    <label><input type="checkbox" name="system.aerial" {{checked system.aerial}}> {{localize "YZE.Vehicle.Aerial"}}</label>
+    {{#if system.aerial}}<label>{{localize "YZE.Vehicle.Altitude"}} <input type="number" name="system.altitude" value="{{system.altitude}}" min="0"></label>{{/if}}
+  </div>
+  <div class="block track">
+    <span class="label">{{localize "YZE.Vehicle.Hull"}}</span>
+    <div class="boxes">{{#each hullBoxes as |b|}}<button type="button" class="box {{#if b.filled}}filled{{/if}}" data-action="setHull" data-value="{{b.n}}">{{b.n}}</button>{{/each}}</div>
+    <input type="number" name="system.hull.max" value="{{system.hull.max}}" min="0" data-tooltip="YZE.Max">
+    <button type="button" class="pill" data-action="vehicleCrit"><i class="fa-solid fa-car-burst"></i> {{localize "YZE.Vehicle.Crit"}}</button>
+  </div>
+  <div class="block">
+    <h3 class="block-title">{{localize "YZE.Vehicle.Crew"}}</h3>
+    <ul class="item-list">{{#each crew as |c|}}<li data-uuid="{{c.uuid}}"><img src="{{c.img}}" alt=""> {{c.name}} <span class="ctl"><a data-action="removeCrew"><i class="fa-solid fa-xmark"></i></a></span></li>{{else}}<li class="empty">{{localize "YZE.Vehicle.DropCrew"}}</li>{{/each}}</ul>
+  </div>
+  <div class="block">
+    <prose-mirror name="system.description" value="{{system.description}}">{{{descriptionHTML}}}</prose-mirror>
+  </div>
+</div>

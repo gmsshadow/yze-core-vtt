@@ -1,0 +1,22 @@
+<div class="b-card">
+  <label class="inline">{{localize "YZE.Builder.AdvancementMode"}} <select name="advancement.mode" data-rerender>{{{yzeOptions advancementOptions d.advancement.mode}}}</select></label>
+  {{#if (eq d.advancement.mode "usage")}}
+  <div class="inline">
+    <label>{{localize "YZE.Builder.UsageSuccess"}} <input type="number" class="short" name="advancement.usageSuccess" value="{{d.advancement.usageSuccess}}" min="0"></label>
+    <label>{{localize "YZE.Builder.UsageFailure"}} <input type="number" class="short" name="advancement.usageFailure" value="{{d.advancement.usageFailure}}" min="0"></label>
+    <label>{{localize "YZE.Builder.UsageMultiplier"}} <input type="number" class="short" name="advancement.usageMultiplier" value="{{d.advancement.usageMultiplier}}" min="1"></label>
+  </div>
+  <p class="hint">{{localize "YZE.Builder.UsageModeHint"}}</p>
+  {{else}}
+  <div class="inline">
+    <label>{{localize "YZE.Builder.SkillCosts"}} <input type="text" name="advancement.skillCosts" value="{{yzeJoin d.advancement.skillCosts}}" data-dtype="NumberList"></label>
+    <label>{{localize "YZE.Builder.NewSkillCost"}} <input type="number" class="short" name="advancement.newSkillCost" value="{{d.advancement.newSkillCost}}" min="0"></label>
+    {{#if d.modules.specialties}}<label>{{localize "YZE.Builder.SpecialtyCost"}} <input type="number" class="short" name="advancement.specialtyCost" value="{{d.advancement.specialtyCost}}" min="0"></label>{{/if}}
+  </div>
+  <label class="check"><input type="checkbox" name="advancement.markOnSuccess" {{checked d.advancement.markOnSuccess}}> {{localize "YZE.Builder.MarkOnSuccess"}}</label>
+  {{/if}}
+  <h5>{{localize "YZE.Builder.XpQuestions"}}</h5>
+  <textarea name="advancement.questions" rows="7" data-dtype="Lines">{{#each d.advancement.questions as |q|}}{{q}}
+{{/each}}</textarea>
+  <p class="hint">{{localize "YZE.Builder.ListHint"}}</p>
+</div>

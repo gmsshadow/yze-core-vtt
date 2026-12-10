@@ -1,0 +1,19 @@
+{{#if elements.length}}
+<div class="block elements-block">
+  {{#each elements as |e|}}
+  <div class="element" data-element="{{e.key}}">
+    <span class="label" data-tooltip="{{e.description}}">{{e.label}}</span>
+    {{#if e.boxes}}
+    <div class="boxes">{{#each e.boxes as |b|}}<button type="button" class="box {{#if b.filled}}filled{{/if}}" data-action="elementValue" data-value="{{b.n}}"></button>{{/each}}</div>
+    {{else}}
+    <div class="stepper">
+      <button type="button" data-action="elementValue" data-delta="-1"><i class="fa-solid fa-minus"></i></button>
+      <span class="value">{{e.value}}{{#if e.max}}/{{e.max}}{{/if}}</span>
+      <button type="button" data-action="elementValue" data-delta="1"><i class="fa-solid fa-plus"></i></button>
+    </div>
+    {{/if}}
+    {{#if (or e.rollable (eq e.type "supply"))}}<button type="button" class="icon" data-action="elementRoll" data-tooltip="YZE.Element.Roll"><i class="fa-solid fa-dice"></i></button>{{/if}}
+  </div>
+  {{/each}}
+</div>
+{{/if}}

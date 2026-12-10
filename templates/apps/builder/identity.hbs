@@ -1,0 +1,28 @@
+<div class="b-grid">
+  <div class="b-card">
+    <h4>{{localize "YZE.Builder.Pitch"}}</h4>
+    <prose-mirror name="identity.pitch" class="pitch-editor" value="{{d.identity.pitch}}"></prose-mirror>
+  </div>
+  <div class="b-card">
+    <h4>{{localize "YZE.Builder.Images"}}</h4>
+    <label class="form-row">{{localize "YZE.Builder.Cover"}}
+      <input type="text" name="identity.cover" value="{{d.identity.cover}}">
+      <button type="button" class="icon" data-action="pickImage" data-path="identity.cover"><i class="fa-solid fa-file-image"></i></button></label>
+    {{#if d.identity.cover}}<img class="cover-preview" src="{{d.identity.cover}}" alt="">{{/if}}
+    <h4>{{localize "YZE.Builder.Colours"}}</h4>
+    <div class="colour-row">
+      {{#each d.identity.colors as |v k|}}<label>{{localize (concat "YZE.Builder.Colour." k)}} <input type="color" name="identity.colors.{{k}}" value="{{v}}"></label>{{/each}}
+    </div>
+  </div>
+</div>
+<div class="b-card">
+  <h4>{{localize "YZE.Builder.Terms"}}</h4>
+  <p class="hint">{{localize "YZE.Builder.TermsHint"}}</p>
+  <div class="terms-grid">
+    {{#each d.identity.terms as |v k|}}<label>{{localize (concat "YZE.Term." k)}} <input type="text" name="identity.terms.{{k}}" value="{{v}}"></label>{{/each}}
+  </div>
+</div>
+<div class="b-card">
+  <h4>{{localize "YZE.Builder.Notes"}}</h4>
+  <prose-mirror name="notes" value="{{d.notes}}"></prose-mirror>
+</div>

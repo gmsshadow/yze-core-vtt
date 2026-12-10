@@ -1,0 +1,8 @@
+<section class="tab main {{tab.cssClass}}" data-group="primary" data-tab="main">
+  {{> yze.stats}}
+  <div class="grid-2">
+    {{> yze.harm}}
+    {{> yze.elements}}
+  </div>
+  {{#if otherSkills.length}}<p class="hint">{{localize "YZE.OrphanSkills"}}: {{#each otherSkills as |s|}}{{s.label}} {{/each}}</p>{{/if}}
+</section>

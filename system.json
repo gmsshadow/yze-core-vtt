@@ -1,0 +1,42 @@
+{
+  "id": "yze-core",
+  "title": "Year Zero Engine Core",
+  "description": "A modular Foundry VTT system for Year Zero Engine games, built from the Year Zero Engine Standard Reference Document. Build your hack in a step-by-step builder (pick the SRD modules, attributes, skills, harm, pushing and more), then play.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "authors": [
+    { "name": "gmsshadow", "url": "https://github.com/gmsshadow" }
+  ],
+  "esmodules": ["module/yze.mjs"],
+  "styles": ["styles/yze.css"],
+  "languages": [
+    { "lang": "en", "name": "English", "path": "lang/en.json" }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": { "htmlFields": ["details.biography", "details.notes"] },
+      "npc": { "htmlFields": ["description", "notes"] },
+      "vehicle": { "htmlFields": ["description"] }
+    },
+    "Item": {
+      "hack": { "htmlFields": ["identity.pitch", "notes"] },
+      "specialty": { "htmlFields": ["description"] },
+      "gear": { "htmlFields": ["description"] },
+      "weapon": { "htmlFields": ["description"] },
+      "armor": { "htmlFields": ["description"] },
+      "injury": { "htmlFields": ["description"] },
+      "spell": { "htmlFields": ["description"] }
+    }
+  },
+  "grid": { "distance": 1, "units": "m", "diagonals": 0 },
+  "primaryTokenAttribute": "tracks.health",
+  "url": "https://github.com/gmsshadow/yze-core-vtt",
+  "manifest": "https://github.com/gmsshadow/yze-core-vtt/releases/latest/download/system.json",
+  "download": "https://github.com/gmsshadow/yze-core-vtt/releases/download/v0.1.0/yze-core.zip",
+  "license": "LICENSE.md",
+  "readme": "README.md",
+  "flags": {}
+}

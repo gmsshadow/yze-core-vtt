@@ -1,0 +1,8 @@
+<header class="sheet-header yze-header item-header">
+  <img class="portrait" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}">
+  <div class="identity">
+    <input class="name" type="text" name="name" value="{{item.name}}" {{disabled (not editable)}}>
+    <div class="type">{{typeLabel}}</div>
+  </div>
+  {{#if (and item.actor (not is_hack))}}<button type="button" class="pill" data-action="use"><i class="fa-solid fa-comment"></i> {{localize "YZE.Item.Post"}}</button>{{/if}}
+</header>

@@ -1,0 +1,20 @@
+<div class="b-card">
+  <h4>{{d.identity.terms.gear}}</h4>
+  {{#if d.modules.encumbrance}}
+  <div class="inline">
+    <label>{{localize "YZE.Builder.CarryFormula"}} <input type="text" class="formula" name="gear.carryFormula" value="{{d.gear.carryFormula}}"></label>
+    <label>{{localize "YZE.Builder.EncumbranceVariant"}} <select name="gear.encumbranceVariant">{{{yzeOptions encumbranceOptions d.gear.encumbranceVariant}}}</select></label>
+  </div>
+  {{/if}}
+  {{#if d.modules.reliability}}<label class="inline">{{localize "YZE.Builder.ReliabilityStart"}} <input type="number" name="gear.reliabilityStart" value="{{d.gear.reliabilityStart}}" min="0"></label>{{/if}}
+  <label class="check"><input type="checkbox" name="gear.srdWeapons" {{checked d.gear.srdWeapons}}> {{localize "YZE.Builder.SrdWeapons"}}</label>
+</div>
+<div class="b-card">
+  <h4>{{localize "YZE.Builder.Combat"}}</h4>
+  {{#if d.modules.initiativeCards}}
+  <label class="inline">{{localize "YZE.Builder.Cards"}} <input type="number" name="combat.cards" value="{{d.combat.cards}}" min="2"></label>
+  {{else}}
+  <label class="inline">{{localize "YZE.Builder.InitiativeFormula"}} <input type="text" name="combat.initiativeFormula" value="{{d.combat.initiativeFormula}}"></label>
+  <p class="hint">{{localize "YZE.Builder.InitiativeFormulaHint"}}</p>
+  {{/if}}
+</div>
