@@ -9,7 +9,7 @@ const TextEditor = foundry.applications.ux.TextEditor.implementation;
 
 export class VehicleSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
-    classes: ["yze", "sheet", "actor", "vehicle"],
+    classes: ["themed", "theme-light", "yze", "sheet", "actor", "vehicle"],
     position: { width: 560, height: 620 },
     form: { submitOnChange: true },
     window: { resizable: true },

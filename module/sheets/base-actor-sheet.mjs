@@ -15,7 +15,7 @@ export class YZEActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
   _editMode = false;
 
   static DEFAULT_OPTIONS = {
-    classes: ["yze", "sheet", "actor"],
+    classes: ["themed", "theme-light", "yze", "sheet", "actor"],
     form: { submitOnChange: true },
     window: { resizable: true },
     actions: {
@@ -171,7 +171,7 @@ export class YZEActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     if (!item) return;
     const damage = await DialogV2.prompt({
       window: { title: item.name },
-      classes: ["yze"],
+      classes: ["themed", "theme-light", "yze"],
       content: `<div class="form-group"><label>${game.i18n.localize("YZE.Armor.Incoming")}</label><input type="number" name="n" value="1" min="0"></div>`,
       ok: { callback: (e, b) => Number(b.form.elements.n.value) || 0 },
       rejectClose: false
@@ -187,7 +187,7 @@ export class YZEActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
     const hack = getHack();
     const potential = await DialogV2.prompt({
       window: { title: game.i18n.localize("YZE.Stress.Check") },
-      classes: ["yze"],
+      classes: ["themed", "theme-light", "yze"],
       content: `<div class="form-group"><label>${game.i18n.localize("YZE.Stress.Potential")}</label><input type="number" name="n" value="1" min="1"></div>`,
       ok: { callback: (e, b) => Number(b.form.elements.n.value) || 0 },
       rejectClose: false

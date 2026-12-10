@@ -15,7 +15,10 @@ const clone = v => () => foundry.utils.deepClone(v);
 const str = (initial = "", opts = {}) => new f.StringField({ required: true, blank: true, initial, ...opts });
 const int = (initial = 0, opts = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...opts });
 const bool = (initial = false) => new f.BooleanField({ initial });
-const list = (inner, initial) => new f.ArrayField(inner, initial === undefined ? {} : { initial: clone(initial) });
+/** An array field. SRD seed rows are cleaned through the row schema so fields they leave out get their defaults. */
+const list = (inner, initial) => new f.ArrayField(inner, initial === undefined ? {} : {
+  initial: () => foundry.utils.deepClone(initial).map(v => (inner instanceof f.SchemaField ? inner.clean(v) : v))
+});
 
 /** A row of a rolled table. */
 const tableRow = (extra = {}) => new f.SchemaField({ min: int(1), max: int(1), name: str(""), description: str(""), ...extra });

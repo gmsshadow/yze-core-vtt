@@ -296,3 +296,12 @@
 .yze-gm-pools .p-value { font-family: var(--yze-heading); font-size: 1.4em; min-width: 2em; text-align: center; }
 .yze-welcome .yze-welcome-body { padding: 0.3rem 0.6rem; }
 .yze-welcome .license { font-size: 0.8em; color: var(--yze-muted); }
+.hack-builder table.b-table select { min-width: 7.5em; }
+.hack-builder table.b-table thead, .hack-builder table.b-table thead tr { border: none; background: transparent; }
+.yze.application .window-content :is(dt, h1, h2, h3, h4) { text-shadow: none; color: var(--yze-ink); }
+/* Foundry's default icons are white, so portraits sit on ink. */
+.yze .yze-header .portrait { background: var(--yze-ink); }
+.yze input::placeholder, .yze textarea::placeholder { color: var(--yze-muted); opacity: 0.8; }
+.yze-creator h3 { font-size: 1.1em; }
+.yze-creator h3 .left { font-size: 0.85em; }
+.yze table thead, .yze table thead tr { border: none; background: transparent; }

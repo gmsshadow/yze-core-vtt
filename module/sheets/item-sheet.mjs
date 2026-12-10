@@ -8,7 +8,7 @@ const TextEditor = foundry.applications.ux.TextEditor.implementation;
 
 export class YZEItemSheet extends HandlebarsApplicationMixin(ItemSheetV2) {
   static DEFAULT_OPTIONS = {
-    classes: ["yze", "sheet", "item"],
+    classes: ["themed", "theme-light", "yze", "sheet", "item"],
     position: { width: 540, height: "auto" },
     window: { resizable: true },
     form: { submitOnChange: true },

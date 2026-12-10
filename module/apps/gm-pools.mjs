@@ -7,7 +7,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 export class GmPools extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "yze-gm-pools",
-    classes: ["yze", "yze-gm-pools"],
+    classes: ["themed", "theme-light", "yze", "yze-gm-pools"],
     window: { title: "YZE.GmPools.Title", icon: "fa-solid fa-skull" },
     position: { width: 300, height: "auto" },
     actions: { poolStep: GmPools.#onStep }

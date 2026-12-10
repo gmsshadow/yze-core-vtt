@@ -95,7 +95,7 @@ export class CharacterCreator extends HandlebarsApplicationMixin(ApplicationV2) 
   static DEFAULT_OPTIONS = {
     id: "yze-creator-{id}",
     tag: "form",
-    classes: ["yze", "yze-creator"],
+    classes: ["themed", "theme-light", "yze", "yze-creator"],
     window: { icon: "fa-solid fa-wand-magic-sparkles", resizable: true },
     position: { width: 760, height: 760 },
     form: { handler: CharacterCreator.#onSubmit, submitOnChange: false, closeOnSubmit: true }

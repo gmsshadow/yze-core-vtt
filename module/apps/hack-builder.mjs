@@ -110,7 +110,7 @@ export class HackBuilder extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "yze-hack-builder-{id}",
     tag: "form",
-    classes: ["yze", "hack-builder"],
+    classes: ["themed", "theme-light", "yze", "hack-builder"],
     window: { icon: "fa-solid fa-screwdriver-wrench", resizable: true },
     position: { width: 1000, height: 780 },
     form: { submitOnChange: false, closeOnSubmit: false },
@@ -259,6 +259,7 @@ export class HackBuilder extends HandlebarsApplicationMixin(ApplicationV2) {
       }
     }
     if (el.name === "dice.system" && before !== value) this.#switchDice(value);
+    if (ensureRequiredElements(this.data).length) this.render();
     this.#markDirty();
     if (el.dataset.rerender !== undefined) this.render();
   }
@@ -400,6 +401,7 @@ export class HackBuilder extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #onGenerate() {
     if (this.dirty) await this.save();
+    ui.notifications.info(game.i18n.format("YZE.Builder.Generating", { name: this.item.name }));
     await generateHackContent(this.item);
     await setActiveHack(this.item.uuid);
     ui.notifications.info(game.i18n.format("YZE.Builder.Generated", { name: this.item.name }));
@@ -447,6 +449,34 @@ export class HackBuilder extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     return super.close(options);
   }
+}
+
+/** Resources the chosen rules depend on (SRD names and defaults). */
+const REQUIRED_ELEMENTS = {
+  willpower: { label: "Willpower", description: "Willpower Points (SRD p 32): gained from banes on pushed rolls, spent on magic.", start: 0, max: 10 },
+  stress: { label: "Stress", description: "Stress level (SRD p 9): add one Stress Die per point.", start: 0, max: 10 },
+  doom: { label: "Doom", description: "Doom points (SRD p 9): the GM spends them on complications.", scope: "gm", start: 0, max: 0 }
+};
+
+/** Add the resources that the switched-on rules refer to, so the builder never leaves a dangling key. Returns what was added. */
+export function ensureRequiredElements(d) {
+  const want = [];
+  if (d.modules.magic) want.push(d.magic.wpElement || "willpower");
+  if (d.push.enabled && d.push.cost === "stressDice") want.push(d.push.stressElement || "stress");
+  if (d.push.enabled && d.push.cost === "doom") want.push(d.push.doomElement || "doom");
+  if (d.push.enabled && d.push.willpower && d.modules.magic) want.push(d.magic.wpElement || "willpower");
+  const added = [];
+  for (const key of new Set(want)) {
+    if (d.elements.some(e => e.key === key)) continue;
+    const base = REQUIRED_ELEMENTS[key] ?? { label: key };
+    d.elements.push({
+      key, label: base.label, description: base.description ?? "", type: "counter", scope: base.scope ?? "character",
+      start: base.start ?? 0, min: 0, max: base.max ?? 0, maxFormula: "", refresh: "none", spend: "none", spendMax: 1,
+      blocksPush: false, gainOnPush: "none", rollable: false
+    });
+    added.push(key);
+  }
+  return added;
 }
 
 /** "strength: 1, wits: -1" -> { strength: 1, wits: -1 } */

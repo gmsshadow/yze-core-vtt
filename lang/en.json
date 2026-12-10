@@ -336,12 +336,13 @@
         "ArchetypeAttribute": "{name}'s key attribute doesn't exist.",
         "ArchetypeSkill": "{name} lists a skill that doesn't exist: {skill}.",
         "Gap": "The {table} crit table has no row for {n}."
-      }
+      },
+      "Generating": "Generating content for {name}. This can take a few seconds."
     },
     "Harm": {
       "Title": "Damage",
       "Bonus": "Bonus to maximum",
-      "Took": "{name} takes {n}",
+      "Took": "{name} takes {n} to {where}",
       "Model": {
         "tracks": "Health & Resolve tracks",
         "attributes": "Attribute damage",
@@ -351,7 +352,8 @@
         "tracks": "Damage and stress reduce tracks such as Health and Resolve. At zero you are broken.",
         "attributes": "Damage reduces your attributes directly. Any attribute at zero breaks you.",
         "conditions": "Each point of damage is a condition. Enough of one type breaks you."
-      }
+      },
+      "Left": "{where} left: {left}"
     },
     "Push": {
       "Cost": {
@@ -431,7 +433,9 @@
       "DaysLeft": "Days left"
     },
     "Condition": {
-      "Choose": "Choose a condition"
+      "Choose": "Choose a condition",
+      "physical": "physical conditions",
+      "mental": "mental conditions"
     },
     "Armor": {
       "Title": "Armor",

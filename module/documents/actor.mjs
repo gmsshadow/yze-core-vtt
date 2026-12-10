@@ -122,14 +122,19 @@ export class YZEActor extends Actor {
     if (dmg <= 0) return;
     const model = hack.harm.model;
     let kind = category;
+    let where = "";
+    let left = "";
 
     if (model === "attributes") {
       const key = attribute || hack.attributes.find(a => a.category === category)?.key;
       if (!key) return;
       kind = hack.attributeMap[key]?.category ?? category;
       await this.update({ [`system.attributes.${key}.value`]: Math.max(0, this.attributeValue(key) - dmg) });
+      where = hack.attributeMap[key]?.label ?? key;
+      left = `${this.system.attributes[key].value}/${this.system.attributes[key].max}`;
     } else if (model === "conditions" && hasModule("conditions")) {
       for (let i = 0; i < dmg; i++) await this.gainCondition(category);
+      where = game.i18n.localize(`YZE.Condition.${category}`);
     } else {
       const t = hack.harm.tracks.find(x => x.key === track) ?? hack.trackFor(category);
       if (!t) return;
@@ -138,13 +143,19 @@ export class YZEActor extends Actor {
       // You can't go below zero; further damage may cause a crit instead.
       const room = Math.max(0, state.value);
       await this.update({ [`system.tracks.${t.key}.damage`]: (this.system._source.tracks?.[t.key]?.damage ?? 0) + Math.min(dmg, room) });
+      where = t.label;
+      left = `${this.system.tracks[t.key].value}/${this.system.tracks[t.key].max}`;
     }
 
-    await postCard({
-      title: game.i18n.format("YZE.Harm.Took", { name: this.name, n: dmg }),
-      outcome: this.system.broken ? "failure" : "info",
-      outcomeLabel: this.system.broken ? hack.identity.terms.broken : ""
-    }, { actor: this, flags: { type: "harm" } });
+    // A push already lists its cost on the roll card, so only post when it breaks the character.
+    if (!fromPush || this.system.broken) {
+      await postCard({
+        title: game.i18n.format("YZE.Harm.Took", { name: this.name, n: dmg, where }),
+        lines: left ? [game.i18n.format("YZE.Harm.Left", { where, left })] : [],
+        outcome: this.system.broken ? "failure" : "info",
+        outcomeLabel: this.system.broken ? hack.identity.terms.broken : ""
+      }, { actor: this, flags: { type: "harm" } });
+    }
 
     const crits = hasModule("criticalInjuries") && !fromPush && (kind === "physical" || kind === "mental");
     const thresholdCrit = critThreshold && dmg >= critThreshold;
@@ -170,7 +181,7 @@ export class YZEActor extends Actor {
       const content = `<div class="form-group"><select name="c">${options.map(c => `<option value="${c.key}">${c.label}</option>`).join("")}</select></div>`;
       key = await DialogV2.prompt({
         window: { title: game.i18n.localize("YZE.Condition.Choose") },
-        classes: ["yze"],
+        classes: ["themed", "theme-light", "yze"],
         content,
         ok: { callback: (e, b) => b.form.elements.c.value },
         rejectClose: false
