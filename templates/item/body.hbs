@@ -1,0 +1,86 @@
+<section class="item-body">
+  {{#if is_hack}}
+  <div class="hack-summary">
+    {{{pitchHTML}}}
+    <dl>
+      <dt>{{localize "YZE.Builder.Step.stats"}}</dt><dd>{{summary.dice}}: {{summary.attributes}} ({{summary.skills}} {{hack.identity.terms.skills}})</dd>
+      <dt>{{localize "YZE.Builder.Step.harm"}}</dt><dd>{{summary.harm}}</dd>
+      <dt>{{localize "YZE.Term.push"}}</dt><dd>{{summary.push}}</dd>
+      <dt>{{localize "YZE.Builder.Step.modules"}}</dt><dd>{{summary.modules}}</dd>
+    </dl>
+    {{#if isGM}}
+    <div class="row-buttons">
+      <button type="button" class="pill accent" data-action="openBuilder"><i class="fa-solid fa-screwdriver-wrench"></i> {{localize "YZE.Builder.Open"}}</button>
+      {{#unless isActive}}<button type="button" class="pill" data-action="activate"><i class="fa-solid fa-power-off"></i> {{localize "YZE.Hack.Activate"}}</button>{{else}}<span class="tag">{{localize "YZE.Hack.IsActive"}}</span>{{/unless}}
+    </div>
+    {{/if}}
+  </div>
+  {{else}}
+  <div class="fields">
+    {{#if is_specialty}}
+      {{#if modules.tieredSpecialties}}<label>{{localize "YZE.Rank"}} <input type="number" name="system.rank" value="{{system.rank}}" min="1"></label>{{/if}}
+      <label>{{localize "YZE.Specialty.ExtraPush"}} <select name="system.extraPush">{{{yzeOptions attributeOptions system.extraPush}}}</select></label>
+      <label>{{localize "YZE.Specialty.Track"}} <select name="system.track">{{{yzeOptions trackOptions system.track}}}</select></label>
+      <label>{{localize "YZE.Specialty.TrackBonus"}} <input type="number" name="system.trackBonus" value="{{system.trackBonus}}"></label>
+      {{#if modules.magic}}<label>{{localize "YZE.Magic.Discipline"}} <select name="system.discipline">{{{yzeOptions disciplineOptions system.discipline}}}</select></label>{{/if}}
+      {{#if modules.archetypes}}<label>{{hack.identity.terms.archetype}} <select name="system.archetype">{{{yzeOptions archetypeOptions system.archetype}}}</select></label>{{/if}}
+    {{/if}}
+    {{#if (or is_gear is_weapon)}}
+      {{#if is_gear}}<label>{{localize "YZE.Quantity"}} <input type="number" name="system.quantity" value="{{system.quantity}}" min="0"></label>{{/if}}
+      <label>{{localize "YZE.Weight"}} <input type="number" name="system.weight" value="{{system.weight}}" min="0" step="0.25"></label>
+      {{#if modules.gearBonus}}
+      <label>{{localize "YZE.Gear.Bonus"}} <input type="number" name="system.bonus" value="{{system.bonus}}" min="0"></label>
+      <label>{{localize "YZE.Gear.BonusMax"}} <input type="number" name="system.bonusMax" value="{{system.bonusMax}}" min="0"></label>
+      {{/if}}
+      {{#if is_gear}}<label>{{localize "YZE.Gear.Skills"}} <input type="text" name="system.skills" value="{{system.skills}}" placeholder="observation, crafting"></label>{{/if}}
+      {{#if modules.artifactDice}}<label>{{localize "YZE.Gear.Artifact"}} <select name="system.artifact" data-dtype="Number">{{{yzeOptions artifactOptions system.artifact}}}</select></label>{{/if}}
+      {{#if modules.reliability}}
+      <label>{{localize "YZE.Gear.Reliability"}} <input type="number" name="system.reliability.value" value="{{system.reliability.value}}" min="0"> / <input type="number" name="system.reliability.max" value="{{system.reliability.max}}" min="0"></label>
+      {{/if}}
+      {{#if (and is_gear modules.consumables)}}
+      <label><input type="checkbox" name="system.consumable" {{checked system.consumable}}> {{localize "YZE.Supply.Consumable"}}</label>
+      {{#if system.consumable}}<label>{{localize "YZE.Supply.Rating"}} <input type="number" name="system.supply" value="{{system.supply}}" min="0"></label>{{/if}}
+      {{/if}}
+      <label><input type="checkbox" name="system.equipped" {{checked system.equipped}}> {{localize "YZE.Equipped"}}</label>
+    {{/if}}
+    {{#if is_weapon}}
+      <label>{{hack.identity.terms.skill}} <select name="system.skill">{{{yzeOptions skillOptions system.skill}}}</select></label>
+      <label>{{localize "YZE.Weapon.Damage"}} <input type="number" name="system.damage" value="{{system.damage}}" min="0"></label>
+      <label>{{localize "YZE.Weapon.Range"}} <select name="system.range">{{{yzeOptions rangeOptions system.range}}}</select></label>
+      <label>{{localize "YZE.Weapon.Grip"}} <input type="text" name="system.grip" value="{{system.grip}}"></label>
+      <label>{{localize "YZE.Weapon.CritThreshold"}} <input type="number" name="system.critThreshold" value="{{system.critThreshold}}" min="0"></label>
+      {{#if modules.ammoDice}}
+      <label>{{localize "YZE.Weapon.RateOfFire"}} <input type="number" name="system.rateOfFire" value="{{system.rateOfFire}}" min="0"></label>
+      <label>{{localize "YZE.Weapon.Ammo"}} <input type="number" name="system.ammo.value" value="{{system.ammo.value}}" min="0"> / <input type="number" name="system.ammo.max" value="{{system.ammo.max}}" min="0"></label>
+      {{/if}}
+    {{/if}}
+    {{#if is_armor}}
+      {{#if isStep}}
+      <label>{{localize "YZE.Armor.Rating"}} <select name="system.rating" data-dtype="Number">{{{yzeOptions sizeOptions system.rating}}}</select></label>
+      {{else}}
+      <label>{{localize "YZE.Armor.Rating"}} <input type="number" name="system.rating" value="{{system.rating}}" min="0"></label>
+      {{/if}}
+      <label>{{localize "YZE.Weight"}} <input type="number" name="system.weight" value="{{system.weight}}" min="0" step="0.25"></label>
+      <label><input type="checkbox" name="system.equipped" {{checked system.equipped}}> {{localize "YZE.Equipped"}}</label>
+      <label><input type="checkbox" name="system.cover" {{checked system.cover}}> {{localize "YZE.Armor.Cover"}}</label>
+    {{/if}}
+    {{#if is_injury}}
+      <label>{{localize "YZE.Crit.Kind"}} <select name="system.kind">{{{yzeOptions kindOptions system.kind}}}</select></label>
+      <label>{{localize "YZE.Crit.Effect"}} <input type="text" name="system.effect" value="{{system.effect}}"></label>
+      <label>{{localize "YZE.Crit.Lethal"}} <input type="text" name="system.lethal" value="{{system.lethal}}"></label>
+      <label>{{localize "YZE.Crit.TimeLimit"}} <input type="text" name="system.timeLimit" value="{{system.timeLimit}}"></label>
+      <label>{{localize "YZE.Crit.Healing"}} <input type="text" name="system.healing" value="{{system.healing}}"></label>
+      <label>{{localize "YZE.Crit.DaysLeft"}} <input type="number" name="system.daysLeft" value="{{system.daysLeft}}" min="0"></label>
+    {{/if}}
+    {{#if is_spell}}
+      <label>{{localize "YZE.Magic.Discipline"}} <select name="system.discipline">{{{yzeOptions disciplineOptions system.discipline}}}</select></label>
+      <label>{{localize "YZE.Rank"}} <input type="number" name="system.rank" value="{{system.rank}}" min="1"></label>
+      <label>{{localize "YZE.Weapon.Range"}} <input type="text" name="system.range" value="{{system.range}}"></label>
+      <label>{{localize "YZE.Magic.Duration"}} <input type="text" name="system.duration" value="{{system.duration}}"></label>
+      <label><input type="checkbox" name="system.ritual" {{checked system.ritual}}> {{localize "YZE.Magic.Ritual"}}</label>
+      <label><input type="checkbox" name="system.powerWord" {{checked system.powerWord}}> {{localize "YZE.Magic.PowerWord"}}</label>
+    {{/if}}
+  </div>
+  <prose-mirror name="system.description" value="{{system.description}}" {{#unless editable}}disabled{{/unless}}>{{{descriptionHTML}}}</prose-mirror>
+  {{/if}}
+</section>

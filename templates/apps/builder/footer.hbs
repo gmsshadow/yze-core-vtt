@@ -1,0 +1,10 @@
+<footer class="builder-footer">
+  <button type="button" class="pill" data-action="prev" {{disabled isFirst}}><i class="fa-solid fa-arrow-left"></i> {{localize "YZE.Builder.Back"}}</button>
+  <span class="dirty-flag">{{localize "YZE.Builder.UnsavedShort"}}</span>
+  <button type="button" class="pill" data-action="save"><i class="fa-solid fa-floppy-disk"></i> {{localize "YZE.Builder.Save"}}</button>
+  {{#if isLast}}
+  <button type="button" class="pill accent" data-action="generate"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "YZE.Builder.Generate"}}</button>
+  {{else}}
+  <button type="button" class="pill accent" data-action="next">{{localize "YZE.Builder.Next"}} <i class="fa-solid fa-arrow-right"></i></button>
+  {{/if}}
+</footer>

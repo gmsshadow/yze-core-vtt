@@ -1,0 +1,25 @@
+<div class="b-card">
+  <div class="inline">
+    <label>{{localize "YZE.Builder.WpElement"}} <select name="magic.wpElement">{{{yzeOptions elementOptions d.magic.wpElement}}}</select></label>
+    <label><input type="checkbox" name="magic.safeCasting" {{checked d.magic.safeCasting}}> {{localize "YZE.Magic.SafeCasting"}}</label>
+    <label><input type="checkbox" name="magic.chanceCasting" {{checked d.magic.chanceCasting}}> {{localize "YZE.Magic.ChanceCasting"}}</label>
+  </div>
+  <p class="hint">{{localize "YZE.Builder.WpHint"}}</p>
+</div>
+<div class="b-card">
+  <h4>{{localize "YZE.Magic.Disciplines"}}</h4>
+  <table class="b-table">
+    {{#each d.magic.disciplines as |m i|}}
+    <tr>
+      <td><input type="text" name="magic.disciplines.{{i}}.label" value="{{m.label}}"></td>
+      <td><input type="text" name="magic.disciplines.{{i}}.key" value="{{m.key}}" data-key></td>
+      <td><input type="text" name="magic.disciplines.{{i}}.description" value="{{m.description}}"></td>
+      <td class="ctl"><button type="button" class="icon" data-action="remove" data-path="magic.disciplines" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button></td>
+    </tr>
+    {{/each}}
+  </table>
+  <button type="button" class="pill" data-action="add" data-path="magic.disciplines"><i class="fa-solid fa-plus"></i> {{localize "YZE.Magic.Discipline"}}</button>
+</div>
+<div class="b-card">
+  <details><summary>{{localize "YZE.Magic.Mishap"}}</summary>{{> yze.table path="magic.mishaps" table=d.magic.mishaps crit=false}}</details>
+</div>

@@ -1,0 +1,26 @@
+{{!-- A rolled table: formula + rows. Needs: path, table, crit (bool) --}}
+<div class="b-table-edit">
+  <label class="inline">{{localize "YZE.Builder.Formula"}} <input type="text" name="{{path}}.formula" value="{{table.formula}}"></label>
+  <table class="b-table">
+    <thead><tr><th>{{localize "YZE.Builder.Min"}}</th><th>{{localize "YZE.Builder.Max"}}</th><th>{{localize "YZE.Builder.Label"}}</th>{{#if crit}}<th>{{localize "YZE.Crit.Lethal"}}</th><th>{{localize "YZE.Crit.TimeLimit"}}</th><th>{{localize "YZE.Crit.Effect"}}</th><th>{{localize "YZE.Crit.Healing"}}</th>{{else}}<th>{{localize "YZE.Builder.Description"}}</th>{{/if}}<th></th></tr></thead>
+    <tbody>
+      {{#each table.rows as |r i|}}
+      <tr>
+        <td><input type="number" class="short" name="{{../path}}.rows.{{i}}.min" value="{{r.min}}"></td>
+        <td><input type="number" class="short" name="{{../path}}.rows.{{i}}.max" value="{{r.max}}"></td>
+        <td><input type="text" name="{{../path}}.rows.{{i}}.name" value="{{r.name}}"></td>
+        {{#if ../crit}}
+        <td><input type="text" class="short" name="{{../path}}.rows.{{i}}.lethal" value="{{r.lethal}}"></td>
+        <td><input type="text" class="short" name="{{../path}}.rows.{{i}}.timeLimit" value="{{r.timeLimit}}"></td>
+        <td><input type="text" name="{{../path}}.rows.{{i}}.effect" value="{{r.effect}}"></td>
+        <td><input type="text" class="short" name="{{../path}}.rows.{{i}}.healing" value="{{r.healing}}"></td>
+        {{else}}
+        <td><textarea name="{{../path}}.rows.{{i}}.description" rows="1">{{r.description}}</textarea></td>
+        {{/if}}
+        <td class="ctl"><button type="button" class="icon" data-action="remove" data-path="{{../path}}.rows" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  <button type="button" class="pill" data-action="add" data-path="{{path}}.rows" data-kind="rows"><i class="fa-solid fa-plus"></i> {{localize "YZE.Builder.AddRow"}}</button>
+</div>

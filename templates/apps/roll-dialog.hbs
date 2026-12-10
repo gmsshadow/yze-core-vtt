@@ -1,0 +1,70 @@
+<div class="roll-dialog-body">
+  <div class="dice-preview">
+    {{#each dice as |d|}}<span class="die src-{{d.source}} d{{d.size}}">{{#if @root.isStep}}D{{d.size}}{{else}}&#9861;{{/if}}</span>{{else}}<span class="empty">{{localize "YZE.Roll.NoDice"}}</span>{{/each}}
+  </div>
+  {{#if capped}}<p class="hint">{{localize "YZE.Roll.Capped"}}</p>{{/if}}
+
+  <div class="form-row two">
+    <label>{{terms.skill}}
+      <select name="skillKey">{{#each skills as |s|}}<option value="{{s.key}}" {{#if s.selected}}selected{{/if}}>{{s.label}}</option>{{/each}}</select>
+    </label>
+    <label>{{terms.attribute}}
+      <select name="attributeKey">{{#each attributes as |a|}}<option value="{{a.key}}" {{#if a.selected}}selected{{/if}}>{{a.label}}</option>{{/each}}</select>
+    </label>
+  </div>
+  {{#if weapon}}<p class="hint"><i class="fa-solid fa-hand-fist"></i> {{weapon.name}}</p>{{/if}}
+
+  <div class="form-row two">
+    {{#if advantage}}
+    <label>{{localize "YZE.Roll.Advantage"}}
+      <select name="advantage">
+        <option value="0" {{#if (eq draft.advantage 0)}}selected{{/if}}>—</option>
+        <option value="1" {{#if (eq draft.advantage 1)}}selected{{/if}}>{{localize "YZE.Roll.Adv"}}</option>
+        <option value="-1" {{#if (eq draft.advantage -1)}}selected{{/if}}>{{localize "YZE.Roll.Disadv"}}</option>
+      </select>
+    </label>
+    {{else}}
+    <label>{{localize "YZE.Roll.Difficulty"}}
+      <select name="difficulty">{{#each difficulty as |o|}}<option value="{{o.value}}" {{#if o.selected}}selected{{/if}}>{{o.label}} ({{numberFormat o.value sign=true}})</option>{{/each}}</select>
+    </label>
+    {{/if}}
+    <label>{{localize "YZE.Roll.Modifier"}}
+      <input type="number" name="modifier" value="{{draft.modifier}}" min="-6" max="6" step="1">
+    </label>
+  </div>
+  {{#if conditionPenalty}}<p class="hint warn">{{localize "YZE.Roll.ConditionPenalty"}}: −{{conditionPenalty}}</p>{{/if}}
+
+  {{#if gear.length}}
+  <fieldset class="sources">
+    <legend>{{terms.gear}}</legend>
+    {{#each gear as |g|}}
+    <label class="source {{#unless g.fits}}dim{{/unless}} {{#if g.broken}}broken{{/if}}">
+      <input type="checkbox" data-gear="{{g.id}}" {{checked g.checked}} {{disabled g.broken}}>
+      <span class="s-label">{{g.name}}</span>
+      <span class="s-steps">{{#if g.bonus}}{{g.label}}{{/if}}{{#if g.artifact}} D{{g.artifact}}{{/if}}</span>
+    </label>
+    {{/each}}
+  </fieldset>
+  {{/if}}
+
+  {{#if maxAmmo}}
+  <label class="form-row">{{localize "YZE.Roll.AmmoDice"}}
+    <input type="number" name="ammo" value="{{draft.ammo}}" min="0" max="{{maxAmmo}}" step="1">
+  </label>
+  {{/if}}
+
+  {{#each spendable as |e|}}
+  <label class="form-row">{{localize "YZE.Roll.Spend"}} {{e.label}} ({{e.have}})
+    <input type="number" data-spend="{{e.key}}" value="{{e.value}}" min="0" max="{{e.max}}" step="1">
+  </label>
+  {{/each}}
+
+  <div class="form-row checks">
+    {{#if showPride}}<label><input type="checkbox" name="pride" {{checked draft.pride}} {{disabled prideUsed}}> {{localize "YZE.Roll.UsePride"}}{{#if prideUsed}} ({{localize "YZE.Roll.PrideUsed"}}){{/if}}</label>{{/if}}
+    <label><input type="checkbox" name="passive" {{checked draft.passive}}> {{localize "YZE.Roll.Passive"}}</label>
+  </div>
+
+  <footer class="form-footer">
+    <button type="submit" class="pill accent"><i class="fa-solid fa-dice"></i> {{localize "YZE.Roll.Roll"}}</button>
+  </footer>
+</div>

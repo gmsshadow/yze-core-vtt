@@ -1,0 +1,51 @@
+{{#unless isStep}}
+<div class="b-card inline">
+  <label>{{localize "YZE.Builder.AttributeMax"}} <input type="number" name="dice.attributeMax" value="{{d.dice.attributeMax}}" min="1"></label>
+  <label>{{localize "YZE.Builder.SkillMax"}} <input type="number" name="dice.skillMax" value="{{d.dice.skillMax}}" min="1"></label>
+</div>
+{{/unless}}
+<div class="b-card">
+  <h4>{{d.identity.terms.attributes}}</h4>
+  <table class="b-table">
+    <thead><tr><th>{{localize "YZE.Builder.Label"}}</th><th>{{localize "YZE.Builder.Key"}}</th><th>{{localize "YZE.Builder.Abbr"}}</th><th>{{localize "YZE.Builder.Category"}}</th><th>{{localize "YZE.Builder.Description"}}</th><th></th></tr></thead>
+    <tbody>
+      {{#each d.attributes as |a i|}}
+      <tr>
+        <td><input type="text" name="attributes.{{i}}.label" value="{{a.label}}"></td>
+        <td><input type="text" name="attributes.{{i}}.key" value="{{a.key}}" data-key></td>
+        <td><input type="text" class="short" name="attributes.{{i}}.abbr" value="{{a.abbr}}"></td>
+        <td><select name="attributes.{{i}}.category">{{{yzeOptions @root.categoryOptions a.category}}}</select></td>
+        <td><input type="text" name="attributes.{{i}}.description" value="{{a.description}}"></td>
+        <td class="ctl">
+          <button type="button" class="icon" data-action="move" data-path="attributes" data-index="{{i}}" data-dir="-1"><i class="fa-solid fa-arrow-up"></i></button>
+          <button type="button" class="icon" data-action="remove" data-path="attributes" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button>
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  <button type="button" class="pill" data-action="add" data-path="attributes"><i class="fa-solid fa-plus"></i> {{d.identity.terms.attribute}}</button>
+</div>
+<div class="b-card">
+  <h4>{{d.identity.terms.skills}}</h4>
+  <p class="hint">{{localize "YZE.Builder.SkillsHint"}}</p>
+  <table class="b-table">
+    <thead><tr><th>{{localize "YZE.Builder.Label"}}</th><th>{{localize "YZE.Builder.Key"}}</th><th>{{d.identity.terms.attribute}}</th><th>{{localize "YZE.Builder.Group"}}</th><th>{{localize "YZE.Builder.Description"}}</th><th></th></tr></thead>
+    <tbody>
+      {{#each d.skills as |s i|}}
+      <tr>
+        <td><input type="text" name="skills.{{i}}.label" value="{{s.label}}"></td>
+        <td><input type="text" name="skills.{{i}}.key" value="{{s.key}}" data-key></td>
+        <td><select name="skills.{{i}}.attribute">{{{yzeOptions @root.attributeOptions s.attribute}}}</select></td>
+        <td><input type="text" class="short" name="skills.{{i}}.group" value="{{s.group}}"></td>
+        <td><input type="text" name="skills.{{i}}.description" value="{{s.description}}"></td>
+        <td class="ctl">
+          <button type="button" class="icon" data-action="move" data-path="skills" data-index="{{i}}" data-dir="-1"><i class="fa-solid fa-arrow-up"></i></button>
+          <button type="button" class="icon" data-action="remove" data-path="skills" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button>
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  <button type="button" class="pill" data-action="add" data-path="skills"><i class="fa-solid fa-plus"></i> {{d.identity.terms.skill}}</button>
+</div>

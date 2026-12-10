@@ -1,0 +1,13 @@
+<div class="b-card">
+  {{#if review.problems.length}}
+  <h4><i class="fa-solid fa-triangle-exclamation"></i> {{localize "YZE.Builder.Problems"}}</h4>
+  <ul class="problems">{{#each review.problems as |p|}}<li>{{p}}</li>{{/each}}</ul>
+  {{else}}
+  <p class="ok"><i class="fa-solid fa-check"></i> {{localize "YZE.Builder.NoProblems"}}</p>
+  {{/if}}
+</div>
+<div class="b-card">
+  <dl class="review-stats">{{#each review.stats as |s|}}<dt>{{s.label}}</dt><dd>{{s.value}}</dd>{{/each}}</dl>
+  <p class="hint">{{localize "YZE.Builder.GenerateHint"}}</p>
+  {{#if isActive}}<p class="tag">{{localize "YZE.Hack.IsActive"}}</p>{{/if}}
+</div>

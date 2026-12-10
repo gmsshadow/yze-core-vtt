@@ -1,0 +1,12 @@
+<section class="gm-pools">
+  {{#each pools as |p|}}
+  <div class="pool" data-key="{{p.key}}">
+    <span class="p-label" data-tooltip="{{p.description}}">{{p.label}}</span>
+    {{#if @root.isGM}}<button type="button" class="icon" data-action="poolStep" data-delta="-1"><i class="fa-solid fa-minus"></i></button>{{/if}}
+    <span class="p-value">{{p.value}}{{#if p.max}}<small>/{{p.max}}</small>{{/if}}</span>
+    {{#if @root.isGM}}<button type="button" class="icon" data-action="poolStep" data-delta="1"><i class="fa-solid fa-plus"></i></button>{{/if}}
+  </div>
+  {{else}}
+  <p class="empty">{{localize "YZE.GmPools.None"}}</p>
+  {{/each}}
+</section>

@@ -1,0 +1,101 @@
+<div class="b-card">
+  <h4>{{localize "YZE.Builder.Creation"}}</h4>
+  {{#if isStep}}
+  <div class="inline">
+    <label>{{localize "YZE.Builder.StepBase"}} <select name="creation.stepBase">{{{yzeOptions ratingOptions d.creation.stepBase}}}</select></label>
+    <label>{{localize "YZE.Builder.StepIncreases"}} <input type="number" name="creation.stepIncreases" value="{{d.creation.stepIncreases}}" min="0"></label>
+    <label>{{localize "YZE.Builder.StepSkills"}} <input type="text" name="creation.stepSkills" value="{{d.creation.stepSkills}}"></label>
+  </div>
+  {{else}}
+  <div class="inline">
+    <label>{{localize "YZE.Builder.AttributePoints"}} <input type="number" name="creation.attributePoints" value="{{d.creation.attributePoints}}" min="0"></label>
+    <label>{{localize "YZE.Builder.AttributeStartMin"}} <input type="number" name="creation.attributeStartMin" value="{{d.creation.attributeStartMin}}" min="0"></label>
+    <label>{{localize "YZE.Builder.AttributeStartMax"}} <input type="number" name="creation.attributeStartMax" value="{{d.creation.attributeStartMax}}" min="0"></label>
+    <label>{{localize "YZE.Builder.KeyAttributeMax"}} <input type="number" name="creation.keyAttributeMax" value="{{d.creation.keyAttributeMax}}" min="0"></label>
+    <label>{{localize "YZE.Builder.SkillPoints"}} <input type="number" name="creation.skillPoints" value="{{d.creation.skillPoints}}" min="0"></label>
+    <label>{{localize "YZE.Builder.ArchetypeSkillMax"}} <input type="number" name="creation.archetypeSkillMax" value="{{d.creation.archetypeSkillMax}}" min="0"></label>
+    <label>{{localize "YZE.Builder.OtherSkillMax"}} <input type="number" name="creation.otherSkillMax" value="{{d.creation.otherSkillMax}}" min="0"></label>
+  </div>
+  {{/if}}
+  {{#if d.modules.specialties}}<label class="inline">{{localize "YZE.Builder.SpecialtyPicks"}} <input type="number" name="creation.specialtyPicks" value="{{d.creation.specialtyPicks}}" min="0"></label>{{/if}}
+  <h5>{{localize "YZE.Builder.CreationOptions"}}</h5>
+  <p class="hint">{{localize "YZE.Builder.CreationOptionsHint"}}</p>
+  <table class="b-table">
+    {{#each d.creation.options as |o i|}}
+    <tr>
+      <td><input type="text" name="creation.options.{{i}}.label" value="{{o.label}}" placeholder="{{localize 'YZE.Builder.Label'}}"></td>
+      {{#unless @root.isStep}}
+      <td><input type="number" class="short" name="creation.options.{{i}}.attributePoints" value="{{o.attributePoints}}" data-tooltip="YZE.Builder.AttributePoints"></td>
+      <td><input type="number" class="short" name="creation.options.{{i}}.skillPoints" value="{{o.skillPoints}}" data-tooltip="YZE.Builder.SkillPoints"></td>
+      {{/unless}}
+      <td><input type="text" name="creation.options.{{i}}.elements" value="{{yzeMods o.elements}}" data-dtype="Mods" placeholder="luck: 3" data-tooltip="YZE.Builder.OptionElements"></td>
+      <td><input type="text" name="creation.options.{{i}}.note" value="{{o.note}}" placeholder="{{localize 'YZE.Builder.Description'}}"></td>
+      <td class="ctl"><button type="button" class="icon" data-action="remove" data-path="creation.options" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button></td>
+    </tr>
+    {{/each}}
+  </table>
+  <button type="button" class="pill" data-action="add" data-path="creation.options"><i class="fa-solid fa-plus"></i> {{localize "YZE.Builder.AddOption"}}</button>
+</div>
+
+{{#if d.modules.archetypes}}
+<div class="b-card">
+  <h4>{{d.identity.terms.archetype}}</h4>
+  {{#each d.archetypes as |a i|}}
+  <div class="b-row-card">
+    <div class="inline">
+      <label>{{localize "YZE.Builder.Label"}} <input type="text" name="archetypes.{{i}}.label" value="{{a.label}}"></label>
+      <label>{{localize "YZE.Builder.Key"}} <input type="text" name="archetypes.{{i}}.key" value="{{a.key}}" data-key></label>
+      <label>{{localize "YZE.Builder.KeyAttribute"}} <select name="archetypes.{{i}}.keyAttribute">{{{yzeOptions @root.attributeOptions a.keyAttribute}}}</select></label>
+      <button type="button" class="icon" data-action="remove" data-path="archetypes" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button>
+    </div>
+    <label>{{localize "YZE.Builder.Description"}} <input type="text" name="archetypes.{{i}}.description" value="{{a.description}}"></label>
+    <label>{{@root.d.identity.terms.skills}} <input type="text" name="archetypes.{{i}}.skills" value="{{yzeJoin a.skills}}" data-dtype="List" placeholder="{{@root.formulaNames}}"></label>
+    {{#if @root.d.modules.specialties}}<label>{{@root.d.identity.terms.specialties}} <input type="text" name="archetypes.{{i}}.specialties" value="{{yzeJoin a.specialties}}" data-dtype="List"></label>{{/if}}
+    <label>{{localize "YZE.Builder.AttributeMods"}} <input type="text" name="archetypes.{{i}}.attributeMods" value="{{yzeMods a.attributeMods}}" data-dtype="Mods" placeholder="strength: 1, wits: -1"></label>
+    <label>{{@root.d.identity.terms.gear}} <input type="text" name="archetypes.{{i}}.gear" value="{{a.gear}}"></label>
+  </div>
+  {{/each}}
+  <button type="button" class="pill" data-action="add" data-path="archetypes"><i class="fa-solid fa-plus"></i> {{d.identity.terms.archetype}}</button>
+</div>
+{{/if}}
+
+{{#if d.modules.traits}}
+<div class="b-card">
+  <h4>{{localize "YZE.Module.traits"}}</h4>
+  <table class="b-table">
+    {{#each d.traits as |t i|}}
+    <tr>
+      <td><input type="text" name="traits.{{i}}.label" value="{{t.label}}"></td>
+      <td><input type="text" name="traits.{{i}}.key" value="{{t.key}}" data-key></td>
+      <td><input type="text" name="traits.{{i}}.hint" value="{{t.hint}}"></td>
+      <td class="ctl"><button type="button" class="icon" data-action="remove" data-path="traits" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button></td>
+    </tr>
+    {{/each}}
+  </table>
+  <button type="button" class="pill" data-action="add" data-path="traits"><i class="fa-solid fa-plus"></i> {{localize "YZE.Builder.AddTrait"}}</button>
+</div>
+{{/if}}
+
+{{#if d.modules.specialties}}
+<div class="b-card">
+  <h4>{{d.identity.terms.specialties}}</h4>
+  {{#if d.modules.tieredSpecialties}}<label class="inline">{{localize "YZE.Builder.MaxRank"}} <input type="number" name="specialties.maxRank" value="{{d.specialties.maxRank}}" min="1"></label>{{/if}}
+  <table class="b-table">
+    <thead><tr><th>{{localize "YZE.Builder.Label"}}</th><th>{{d.identity.terms.archetype}}</th><th>{{localize "YZE.Specialty.ExtraPush"}}</th><th>{{localize "YZE.Specialty.Track"}}</th><th>+</th><th>{{localize "YZE.Builder.Description"}}</th><th></th></tr></thead>
+    <tbody>
+    {{#each d.specialties.list as |s i|}}
+    <tr>
+      <td><input type="text" name="specialties.list.{{i}}.name" value="{{s.name}}"></td>
+      <td><select name="specialties.list.{{i}}.archetype">{{{yzeOptions @root.archetypeOptions s.archetype}}}</select></td>
+      <td><select name="specialties.list.{{i}}.extraPush">{{{yzeOptions @root.attributeOptions s.extraPush}}}</select></td>
+      <td><select name="specialties.list.{{i}}.track">{{{yzeOptions @root.trackOptions s.track}}}</select></td>
+      <td><input type="number" class="short" name="specialties.list.{{i}}.trackBonus" value="{{s.trackBonus}}"></td>
+      <td><textarea name="specialties.list.{{i}}.description" rows="1">{{s.description}}</textarea></td>
+      <td class="ctl"><button type="button" class="icon" data-action="remove" data-path="specialties.list" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button></td>
+    </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  <button type="button" class="pill" data-action="add" data-path="specialties.list"><i class="fa-solid fa-plus"></i> {{d.identity.terms.specialty}}</button>
+</div>
+{{/if}}

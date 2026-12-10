@@ -1,0 +1,31 @@
+<header class="sheet-header yze-header">
+  <img class="portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+  <div class="identity">
+    <div class="title-row">
+      <input class="name" type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'YZE.Name'}}" {{disabled (not editable)}}>
+      <div class="header-controls">
+        {{#if needsCreation}}<button type="button" class="pill accent" data-action="openCreator"><i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "YZE.Creator.Create"}}</button>{{/if}}
+        {{#if editable}}
+        <button type="button" class="icon lock {{#if editMode}}unlocked{{/if}}" data-action="toggleEdit" data-tooltip="{{#if editMode}}YZE.PlayMode{{else}}YZE.EditMode{{/if}}">
+          <i class="fa-solid {{#if editMode}}fa-lock-open{{else}}fa-lock{{/if}}"></i>
+        </button>
+        {{/if}}
+      </div>
+    </div>
+    <div class="meta-row">
+      {{#if modules.archetypes}}
+      <label>{{terms.archetype}}</label>
+      <select name="system.archetype" {{disabled (not editable)}}>{{{yzeOptions archetypes system.archetype}}}</select>
+      {{/if}}
+      <label>{{localize "YZE.Player"}}</label>
+      <input type="text" name="system.details.player" value="{{system.details.player}}" {{disabled (not editable)}}>
+      <label>{{localize "YZE.Pronouns"}}</label>
+      <input type="text" name="system.details.pronouns" value="{{system.details.pronouns}}" {{disabled (not editable)}}>
+    </div>
+    <div class="status-row">
+      <span class="hack-name">{{hackName}}</span>
+      {{#if broken}}<span class="status broken">{{terms.broken}}</span>{{/if}}
+      <span class="xp">{{terms.xp}} {{system.xp.value}}</span>
+    </div>
+  </div>
+</header>

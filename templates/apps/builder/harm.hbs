@@ -1,0 +1,66 @@
+<div class="b-card">
+  <h4>{{localize "YZE.Builder.HarmModel"}}</h4>
+  <select name="harm.model" data-rerender>{{{yzeOptions harmOptions d.harm.model}}}</select>
+  <p class="hint">{{localize (concat "YZE.Harm.ModelHint." d.harm.model)}}</p>
+</div>
+{{#if (eq d.harm.model "tracks")}}
+<div class="b-card">
+  <h4>{{localize "YZE.Builder.Tracks"}}</h4>
+  <p class="hint">{{localize "YZE.Builder.TracksHint"}} <code>{{formulaNames}}</code></p>
+  <table class="b-table">
+    <thead><tr><th>{{localize "YZE.Builder.Label"}}</th><th>{{localize "YZE.Builder.Key"}}</th><th>{{localize "YZE.Builder.Formula"}}</th><th>{{localize "YZE.Builder.Category"}}</th><th>{{localize "YZE.Builder.CritKind"}}</th><th>{{localize "YZE.Builder.Breaks"}}</th><th></th></tr></thead>
+    <tbody>
+      {{#each d.harm.tracks as |t i|}}
+      <tr>
+        <td><input type="text" name="harm.tracks.{{i}}.label" value="{{t.label}}"></td>
+        <td><input type="text" name="harm.tracks.{{i}}.key" value="{{t.key}}" data-key></td>
+        <td><input type="text" class="formula" name="harm.tracks.{{i}}.formula" value="{{t.formula}}"></td>
+        <td><select name="harm.tracks.{{i}}.category">{{{yzeOptions @root.trackCategoryOptions t.category}}}</select></td>
+        <td><select name="harm.tracks.{{i}}.crit">{{{yzeOptions @root.critOptions t.crit}}}</select></td>
+        <td><input type="checkbox" name="harm.tracks.{{i}}.breaks" {{checked t.breaks}}></td>
+        <td class="ctl"><button type="button" class="icon" data-action="remove" data-path="harm.tracks" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  <button type="button" class="pill" data-action="add" data-path="harm.tracks"><i class="fa-solid fa-plus"></i> {{localize "YZE.Builder.AddTrack"}}</button>
+</div>
+{{/if}}
+{{#if d.modules.conditions}}
+<div class="b-card">
+  <h4>{{localize "YZE.Module.conditions"}}</h4>
+  <div class="inline">
+    <label>{{localize "YZE.Builder.ConditionPenalty"}} <input type="number" name="harm.conditionPenalty" value="{{d.harm.conditionPenalty}}" min="0"></label>
+    {{#if (eq d.harm.model "conditions")}}<label>{{localize "YZE.Builder.ConditionsToBreak"}} <input type="number" name="harm.conditionsToBreak" value="{{d.harm.conditionsToBreak}}" min="1"></label>{{/if}}
+  </div>
+  <table class="b-table">
+    {{#each d.harm.conditions as |c i|}}
+    <tr>
+      <td><input type="text" name="harm.conditions.{{i}}.label" value="{{c.label}}"></td>
+      <td><input type="text" name="harm.conditions.{{i}}.key" value="{{c.key}}" data-key></td>
+      <td><select name="harm.conditions.{{i}}.category">{{{yzeOptions @root.categoryOptions c.category}}}</select></td>
+      <td><select name="harm.conditions.{{i}}.attribute" data-tooltip="YZE.Builder.ConditionAttribute">{{{yzeOptions @root.attributeOptions c.attribute}}}</select></td>
+      <td class="ctl"><button type="button" class="icon" data-action="remove" data-path="harm.conditions" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button></td>
+    </tr>
+    {{/each}}
+  </table>
+  <button type="button" class="pill" data-action="add" data-path="harm.conditions"><i class="fa-solid fa-plus"></i> {{localize "YZE.Builder.AddCondition"}}</button>
+</div>
+{{/if}}
+{{#if d.modules.stressRolls}}
+<div class="b-card inline">
+  <label>{{localize "YZE.Builder.StressSkill"}} <select name="harm.stressSkill">{{{yzeOptions skillOptions d.harm.stressSkill}}}</select></label>
+</div>
+{{/if}}
+{{#if d.modules.criticalInjuries}}
+<div class="b-card">
+  <h4>{{localize "YZE.Module.criticalInjuries"}}</h4>
+  <label class="check"><input type="checkbox" name="harm.crits.onTwoSuccesses" {{checked d.harm.crits.onTwoSuccesses}}> {{localize "YZE.Builder.CritOnTwo"}}</label>
+  <details><summary>{{localize "YZE.Crit.physical"}} ({{d.harm.crits.physical.rows.length}})</summary>
+    {{> yze.table path="harm.crits.physical" table=d.harm.crits.physical crit=true}}
+  </details>
+  <details><summary>{{localize "YZE.Crit.mental"}} ({{d.harm.crits.mental.rows.length}})</summary>
+    {{> yze.table path="harm.crits.mental" table=d.harm.crits.mental crit=true}}
+  </details>
+</div>
+{{/if}}

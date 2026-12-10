@@ -1,0 +1,41 @@
+<div class="block harm-block">
+  <h3 class="block-title">{{localize "YZE.Harm.Title"}}</h3>
+  {{#each tracks as |t|}}
+  <div class="track {{#if t.broken}}broken{{/if}}" data-track="{{t.key}}">
+    <span class="label">{{t.label}}</span>
+    <div class="boxes">
+      {{#each t.boxes as |b|}}<button type="button" class="box {{#if b.filled}}filled{{/if}}" data-action="setTrack" data-value="{{b.n}}">{{b.n}}</button>{{/each}}
+    </div>
+    <span class="value">{{t.value}}/{{t.max}}</span>
+    {{#if @root.editMode}}<input type="number" class="bonus" name="system.tracks.{{t.key}}.bonus" value="{{lookup (lookup @root.source.tracks t.key) 'bonus'}}" step="1" data-tooltip="YZE.Harm.Bonus">{{/if}}
+  </div>
+  {{/each}}
+  {{#each conditions as |g|}}
+  <div class="conditions">
+    <span class="label">{{g.label}}</span>
+    {{#each g.list as |c|}}
+    <button type="button" class="chip {{#if c.active}}active{{/if}}" data-action="toggleCondition" data-key="{{c.key}}">{{c.label}}</button>
+    {{/each}}
+  </div>
+  {{/each}}
+  <div class="row-buttons">
+    {{#if modules.stressRolls}}<button type="button" class="pill" data-action="stressCheck"><i class="fa-solid fa-brain"></i> {{localize "YZE.Stress.Check"}}</button>{{/if}}
+    {{#if modules.criticalInjuries}}
+    <button type="button" class="pill" data-action="rollCrit" data-kind="physical"><i class="fa-solid fa-bone"></i> {{localize "YZE.Crit.physical"}}</button>
+    <button type="button" class="pill" data-action="rollCrit" data-kind="mental"><i class="fa-solid fa-ghost"></i> {{localize "YZE.Crit.mental"}}</button>
+    {{/if}}
+  </div>
+  {{#if injuries.length}}
+  <ul class="injuries">
+    {{#each injuries as |i|}}
+    <li data-item-id="{{i.id}}" class="kind-{{i.kind}}">
+      <a data-action="itemEdit"><strong>{{i.name}}</strong></a>
+      <span>{{i.effect}}</span>
+      {{#if i.lethal}}<span class="lethal">{{localize "YZE.Crit.Lethal"}} {{i.lethal}} {{i.timeLimit}}</span>{{/if}}
+      {{#if i.healing}}<span class="heal">{{i.healing}}</span>{{/if}}
+      {{#if @root.editable}}<a class="ctl" data-action="itemDelete"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+    </li>
+    {{/each}}
+  </ul>
+  {{/if}}
+</div>

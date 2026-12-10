@@ -1,0 +1,56 @@
+<div class="b-card">
+  <h4>{{d.identity.terms.push}}</h4>
+  <label class="check"><input type="checkbox" name="push.enabled" {{checked d.push.enabled}} data-rerender> {{localize "YZE.Builder.PushEnabled"}}</label>
+  {{#if d.push.enabled}}
+  <div class="inline">
+    <label>{{localize "YZE.Builder.PushCost"}} <select name="push.cost" data-rerender>{{{yzeOptions pushOptions d.push.cost}}}</select></label>
+    <label>{{localize "YZE.Builder.MaxPushes"}} <input type="number" name="push.maxPushes" value="{{d.push.maxPushes}}" min="0"></label>
+  </div>
+  <p class="hint">{{localize (concat "YZE.Push.CostHint." d.push.cost)}}</p>
+  <div class="inline">
+    <span>{{localize "YZE.Builder.BaneSources"}}</span>
+    {{#each baneSourceOptions as |o|}}<label><input type="checkbox" name="push.baneSources" value="{{o.key}}" data-dtype="Toggle" {{checked o.checked}}> {{o.label}}</label>{{/each}}
+  </div>
+  <label class="check"><input type="checkbox" name="push.rerollSuccesses" {{checked d.push.rerollSuccesses}}> {{localize "YZE.Builder.RerollSuccesses"}}</label>
+  <label class="check"><input type="checkbox" name="push.gearDamage" {{checked d.push.gearDamage}}> {{localize "YZE.Builder.GearDamage"}}</label>
+  <label class="check"><input type="checkbox" name="push.willpower" {{checked d.push.willpower}}> {{localize "YZE.Builder.PushWillpower"}}</label>
+  {{#if (eq d.push.cost "stressDice")}}
+  <label class="inline">{{localize "YZE.Builder.StressElement"}} <select name="push.stressElement">{{{yzeOptions elementOptions d.push.stressElement}}}</select></label>
+  <details><summary>{{localize "YZE.Roll.Panic"}}</summary>{{> yze.table path="push.panic" table=d.push.panic crit=false}}</details>
+  {{/if}}
+  {{#if (eq d.push.cost "doom")}}
+  <label class="inline">{{localize "YZE.Builder.DoomElement"}} <select name="push.doomElement">{{{yzeOptions elementOptions d.push.doomElement}}}</select></label>
+  {{/if}}
+  {{/if}}
+</div>
+<div class="b-card">
+  <h4>{{localize "YZE.Builder.Elements"}}</h4>
+  <p class="hint">{{localize "YZE.Builder.ElementsHint"}}</p>
+  {{#each d.elements as |e i|}}
+  <div class="b-row-card">
+    <div class="inline">
+      <label>{{localize "YZE.Builder.Label"}} <input type="text" name="elements.{{i}}.label" value="{{e.label}}"></label>
+      <label>{{localize "YZE.Builder.Key"}} <input type="text" name="elements.{{i}}.key" value="{{e.key}}" data-key></label>
+      <label>{{localize "YZE.Builder.Type"}} <select name="elements.{{i}}.type">{{{yzeOptions @root.elementTypeOptions e.type}}}</select></label>
+      <label>{{localize "YZE.Builder.Scope"}} <select name="elements.{{i}}.scope">{{{yzeOptions @root.scopeOptions e.scope}}}</select></label>
+      <button type="button" class="icon" data-action="remove" data-path="elements" data-index="{{i}}"><i class="fa-solid fa-trash"></i></button>
+    </div>
+    <div class="inline">
+      <label>{{localize "YZE.Builder.Start"}} <input type="number" class="short" name="elements.{{i}}.start" value="{{e.start}}"></label>
+      <label>{{localize "YZE.Builder.Min"}} <input type="number" class="short" name="elements.{{i}}.min" value="{{e.min}}"></label>
+      <label>{{localize "YZE.Builder.Max"}} <input type="number" class="short" name="elements.{{i}}.max" value="{{e.max}}"></label>
+      <label>{{localize "YZE.Builder.MaxFormula"}} <input type="text" class="formula" name="elements.{{i}}.maxFormula" value="{{e.maxFormula}}"></label>
+      <label>{{localize "YZE.Builder.Refresh"}} <select name="elements.{{i}}.refresh">{{{yzeOptions @root.refreshOptions e.refresh}}}</select></label>
+    </div>
+    <div class="inline">
+      <label>{{localize "YZE.Builder.Spend"}} <select name="elements.{{i}}.spend">{{{yzeOptions @root.spendOptions e.spend}}}</select></label>
+      <label>{{localize "YZE.Builder.SpendMax"}} <input type="number" class="short" name="elements.{{i}}.spendMax" value="{{e.spendMax}}" min="0"></label>
+      <label><input type="checkbox" name="elements.{{i}}.blocksPush" {{checked e.blocksPush}}> {{localize "YZE.Builder.BlocksPush"}}</label>
+      <label>{{localize "YZE.Builder.GainOnPush"}} <select name="elements.{{i}}.gainOnPush">{{{yzeOptions @root.gainOptions e.gainOnPush}}}</select></label>
+      <label><input type="checkbox" name="elements.{{i}}.rollable" {{checked e.rollable}}> {{localize "YZE.Builder.Rollable"}}</label>
+    </div>
+    <label>{{localize "YZE.Builder.Description"}} <input type="text" name="elements.{{i}}.description" value="{{e.description}}"></label>
+  </div>
+  {{/each}}
+  <button type="button" class="pill" data-action="add" data-path="elements"><i class="fa-solid fa-plus"></i> {{localize "YZE.Builder.AddElement"}}</button>
+</div>

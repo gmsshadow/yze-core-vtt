@@ -1,0 +1,44 @@
+<section class="tab talents {{tab.cssClass}}" data-group="primary" data-tab="talents">
+  {{#if modules.specialties}}
+  <div class="block">
+    <h3 class="block-title">{{terms.specialties}}
+      {{#if editable}}<button type="button" class="icon" data-action="itemCreate" data-type="specialty"><i class="fa-solid fa-plus"></i></button>{{/if}}</h3>
+    <ul class="item-list">
+      {{#each specialties as |s|}}
+      <li data-item-id="{{s.id}}"><a data-action="itemUse">{{s.name}}</a>{{#if s.tiered}} <span class="tag">{{localize "YZE.Rank"}} {{s.rank}}</span>{{/if}}
+        <span class="ctl"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</span></li>
+      {{else}}<li class="empty">{{localize "YZE.None"}}</li>
+      {{/each}}
+    </ul>
+    {{#if editable}}<button type="button" class="pill" data-action="learnSpecialty"><i class="fa-solid fa-graduation-cap"></i> {{localize "YZE.XP.LearnButton"}} ({{xp.specialtyCost}} {{xp.name}})</button>{{/if}}
+  </div>
+  {{/if}}
+  {{#if modules.magic}}
+  <div class="block">
+    <h3 class="block-title">{{localize "YZE.Magic.Spells"}}
+      {{#if editable}}<button type="button" class="icon" data-action="itemCreate" data-type="spell"><i class="fa-solid fa-plus"></i></button>{{/if}}</h3>
+    <ul class="item-list">
+      {{#each spells as |s|}}
+      <li data-item-id="{{s.id}}"><a data-action="castSpell">{{s.name}}</a> <span class="tag">{{s.discipline}} {{s.rank}}</span>
+        <span class="ctl"><a data-action="itemEdit"><i class="fa-solid fa-pen"></i></a>{{#if @root.editable}}<a data-action="itemDelete"><i class="fa-solid fa-trash"></i></a>{{/if}}</span></li>
+      {{/each}}
+    </ul>
+  </div>
+  {{/if}}
+  <div class="block xp-block">
+    <h3 class="block-title">{{xp.name}}</h3>
+    <div class="xp-row">
+      <span>{{localize "YZE.XP.Available"}} <strong>{{xp.value}}</strong></span>
+      {{#if editMode}}
+      <label>{{localize "YZE.XP.Earned"}} <input type="number" name="system.xp.earned" value="{{system.xp.earned}}" min="0"></label>
+      <label>{{localize "YZE.XP.Spent"}} <input type="number" name="system.xp.spent" value="{{system.xp.spent}}" min="0"></label>
+      {{/if}}
+      {{#if isGM}}<button type="button" class="pill" data-action="awardXP" data-n="1"><i class="fa-solid fa-plus"></i> 1 {{xp.name}}</button>{{/if}}
+    </div>
+    {{#unless xp.usage}}<ol class="xp-questions">{{#each xp.questions as |q|}}<li>{{q}}</li>{{/each}}</ol>{{/unless}}
+    <div class="row-buttons">
+      <button type="button" class="pill" data-action="refresh" data-cadence="session"><i class="fa-solid fa-rotate"></i> {{localize "YZE.Refresh.NewSession"}}</button>
+      <button type="button" class="pill" data-action="refresh" data-cadence="adventure"><i class="fa-solid fa-flag-checkered"></i> {{localize "YZE.Refresh.NewAdventure"}}</button>
+    </div>
+  </div>
+</section>
