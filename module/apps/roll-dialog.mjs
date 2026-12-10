@@ -40,7 +40,7 @@ export class RollDialog extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "yze-roll-{id}",
     tag: "form",
-    classes: ["yze", "yze-roll-dialog"],
+    classes: ["themed", "theme-light", "yze", "yze-roll-dialog"],
     window: { icon: "fa-solid fa-dice-six", resizable: true },
     position: { width: 440, height: "auto" },
     form: { handler: RollDialog.#onSubmit, submitOnChange: false, closeOnSubmit: true }

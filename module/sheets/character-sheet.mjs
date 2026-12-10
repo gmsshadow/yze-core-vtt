@@ -120,7 +120,7 @@ export class CharacterSheet extends YZEActorSheet {
       <datalist id="yze-specialties">${options.map(s => `<option value="${foundry.utils.escapeHTML?.(s.name) ?? s.name}">`).join("")}</datalist></div>`;
     const name = await DialogV2.prompt({
       window: { title: game.i18n.format("YZE.XP.Learn", { term: hack.identity.terms.specialty }) },
-      classes: ["yze"],
+      classes: ["themed", "theme-light", "yze"],
       content,
       ok: { callback: (e, b) => b.form.elements.name.value.trim() },
       rejectClose: false
@@ -149,7 +149,7 @@ export class CharacterSheet extends YZEActorSheet {
       ${hack.magic.safeCasting && spell.system.rank < casterRank ? `<div class="form-group"><label><input type="checkbox" name="safe"> ${game.i18n.localize("YZE.Magic.SafeCasting")}</label></div>` : ""}`;
     const choice = await DialogV2.prompt({
       window: { title: spell.name },
-      classes: ["yze"],
+      classes: ["themed", "theme-light", "yze"],
       content,
       ok: { label: game.i18n.localize("YZE.Magic.Cast"), callback: (e, b) => ({ wp: Number(b.form.elements.wp.value) || 1, safe: b.form.elements.safe?.checked ?? false }) },
       rejectClose: false

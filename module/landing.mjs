@@ -37,7 +37,7 @@ export async function showWelcome() {
   const content = await renderTemplate(`${TEMPLATES}/dialog/welcome.hbs`, { active: activeHackItem()?.name ?? "" });
   const choice = await DialogV2.wait({
     window: { title: game.i18n.localize("YZE.Welcome.Title"), icon: "fa-solid fa-dice-six" },
-    classes: ["yze", "yze-welcome"],
+    classes: ["themed", "theme-light", "yze", "yze-welcome"],
     position: { width: 560 },
     content,
     buttons: [

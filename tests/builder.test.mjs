@@ -57,3 +57,15 @@ test("modifier text and keys", () => {
   assert.equal(slugify("Café Noir!"), "cafeNoir");
   assert.equal(slugify("  "), "key");
 });
+
+test("switching on rules adds the resources they need", async () => {
+  const { ensureRequiredElements } = await import("../module/apps/hack-builder.mjs");
+  const h = srdHack({ modules: { magic: true }, push: { cost: "stressDice" } });
+  assert.ok(reviewHack(h).length > 0);
+  assert.deepEqual(ensureRequiredElements(h).sort(), ["stress", "willpower"]);
+  assert.deepEqual(ensureRequiredElements(h), [], "nothing added twice");
+  assert.deepEqual(reviewHack(h), []);
+  const doom = srdHack({ push: { cost: "doom" } });
+  ensureRequiredElements(doom);
+  assert.equal(doom.element("doom").scope, "gm");
+});

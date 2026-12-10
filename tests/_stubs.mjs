@@ -10,10 +10,17 @@ export class Field {
     const i = this.options.initial;
     return typeof i === "function" ? i() : structuredClone(i);
   }
+  clean(v) { return v; }
 }
 export class SchemaField extends Field {
   constructor(fields, opts) { super(opts ?? {}); this.fields = fields; }
   initial() { return Object.fromEntries(Object.entries(this.fields).map(([k, f]) => [k, f.initial()])); }
+  /** Like Foundry's clean: fill in missing keys with their initial values. */
+  clean(v) {
+    const out = { ...v };
+    for (const [k, f] of Object.entries(this.fields)) out[k] = out[k] === undefined ? f.initial() : f.clean(out[k]);
+    return out;
+  }
 }
 export class ArrayField extends Field {
   constructor(el, opts = {}) { super(opts); this.element = el; }
@@ -74,6 +81,9 @@ export function validate(field, value, path = "system", out = []) {
   if (field instanceof SchemaField) {
     if (!value || typeof value !== "object") { out.push(`${path}: not an object`); return out; }
     for (const k of Object.keys(value)) if (!(k in field.fields)) out.push(`${path}.${k}: unknown key`);
+    for (const [k, f] of Object.entries(field.fields)) {
+      if (value[k] === undefined && f.options?.required !== false && !(f instanceof SchemaField) ) out.push(`${path}.${k}: may not be undefined`);
+    }
     for (const [k, f] of Object.entries(field.fields)) if (k in value) validate(f, value[k], `${path}.${k}`, out);
   } else if (field instanceof ArrayField) {
     if (!Array.isArray(value)) out.push(`${path}: not an array`);
