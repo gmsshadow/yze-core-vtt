@@ -34,7 +34,7 @@
   "grid": { "distance": 1, "units": "m", "diagonals": 0 },
   "primaryTokenAttribute": "tracks.health",
   "url": "https://github.com/gmsshadow/yze-core-vtt",
-  "manifest": "https://github.com/gmsshadow/yze-core-vtt/releases/latest/download/system.json",
+  "manifest": "https://raw.githubusercontent.com/gmsshadow/yze-core-vtt/refs/heads/main/system.json",
   "download": "https://github.com/gmsshadow/yze-core-vtt/archive/refs/heads/main.zip",
   "license": "LICENSE.md",
   "readme": "README.md",
