@@ -35,7 +35,7 @@
   "primaryTokenAttribute": "tracks.health",
   "url": "https://github.com/gmsshadow/yze-core-vtt",
   "manifest": "https://github.com/gmsshadow/yze-core-vtt/releases/latest/download/system.json",
-  "download": "https://github.com/gmsshadow/yze-core-vtt/releases/download/v0.1.0/yze-core.zip",
+  "download": "https://github.com/gmsshadow/yze-core-vtt/archive/refs/heads/main.zip",
   "license": "LICENSE.md",
   "readme": "README.md",
   "flags": {}
