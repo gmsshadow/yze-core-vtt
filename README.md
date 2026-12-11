@@ -18,7 +18,8 @@ harm, pushing and resources, and the sheets, rolls and chat cards follow.
 In Foundry's **Game Systems** tab, choose **Install System** and paste this manifest URL:
 
 ```
-https://github.com/gmsshadow/yze-core-vtt/releases/latest/download/system.json
+https://raw.githubusercontent.com/gmsshadow/yze-core-vtt/refs/heads/main/system.json
+
 ```
 
 ## Getting started
